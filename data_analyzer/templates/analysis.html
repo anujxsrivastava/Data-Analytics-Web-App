@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Analysis Results</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container mt-5">
+        <h1 class="text-center mb-4">Data Analysis Results</h1>
+        <div class="row">
+            <div class="col-md-3">
+                <h4>Analysis Options</h4>
+                <form action="/analyze/{{ filename }}" method="post">
+                    <div class="mb-3">
+                        <button type="submit" name="action" value="shape" class="btn btn-outline-primary w-100 mb-2">Show Dataset Shape</button>
+                        <button type="submit" name="action" value="missing" class="btn btn-outline-primary w-100 mb-2">Display Missing Values Count</button>
+                        <button type="submit" name="action" value="duplicates" class="btn btn-outline-primary w-100 mb-2">Check Duplicates</button>
+                        <button type="submit" name="action" value="columns" class="btn btn-outline-primary w-100 mb-2">Show Column Names and Types</button>
+                        <button type="submit" name="action" value="summary" class="btn btn-outline-primary w-100 mb-2">Summary Statistics</button>
+                        <button type="submit" name="action" value="head" class="btn btn-outline-primary w-100 mb-2">Show Top 5 Rows</button>
+                        <button type="submit" name="action" value="tail" class="btn btn-outline-primary w-100 mb-2">Show Bottom 5 Rows</button>
+                        <button type="submit" name="action" value="outliers" class="btn btn-outline-primary w-100 mb-2">Detect Outliers</button>
+                    </div>
+                </form>
+                <h4>Visualization</h4>
+                <form action="/visualize/{{ filename }}" method="post">
+                    <div class="mb-3">
+                        <select name="column" class="form-select mb-2">
+                            {% for col in columns %}
+                            <option value="{{ col }}">{{ col }}</option>
+                            {% endfor %}
+                        </select>
+                        <button type="submit" name="viz" value="histogram" class="btn btn-outline-secondary w-100 mb-2">Histogram</button>
+                        <button type="submit" name="viz" value="correlation" class="btn btn-outline-secondary w-100 mb-2">Correlation Heatmap</button>
+                        <button type="submit" name="viz" value="bar" class="btn btn-outline-secondary w-100 mb-2">Bar Chart</button>
+                    </div>
+                </form>
+            </div>
+            <div class="col-md-9">
+                <div id="results">
+                    {% if result %}
+                    <h3>Result:</h3>
+                    <div class="border p-3 rounded">
+                        {% if result_type == 'table' %}
+                        {{ result|safe }}
+                        {% elif result_type == 'text' %}
+                        <pre>{{ result }}</pre>
+                        {% elif result_type == 'image' %}
+                        <img src="{{ url_for('static', filename=result) }}" alt="Visualization" class="img-fluid">
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-4">
+            <a href="/" class="btn btn-secondary">Upload Another File</a>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
