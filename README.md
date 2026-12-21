@@ -1,5 +1,7 @@
 # CSV Analysis Dashboard
 
+[![CI](https://github.com/anujxsrivastava/Data-Analytics-Web-App/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/anujxsrivastava/Data-Analytics-Web-App/actions/workflows/ci.yml)
+
 Upload a CSV, explore columns and visualise data in a Flask app. Pandas handles the table and Matplotlib and Seaborn draw the charts.
 
 ## Run locally
